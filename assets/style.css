@@ -905,3 +905,11 @@ h1,h2,h3,h4{letter-spacing:0}
 @media (max-width:860px){
   .hero__slogan{margin-inline:0}
 }
+
+/* العلامة: تباين أعلى للحروف */
+.wordmark .wm{
+  background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 64%,#EDFFB8 86%,var(--lime) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(4px 5px 0 rgba(10,3,34,.9));
+}
+.wordmark .wm-band{bottom:-.05em;height:.065em}
