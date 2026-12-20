@@ -287,7 +287,7 @@ button{font-family:inherit}
 .section p{color:#B9C2D0}
 .section .lead{color:#DDE4EE}
 
-.section{padding:clamp(64px,9vw,120px) 0;position:relative;z-index:2}
+.section{padding:clamp(58px,7.5vw,104px) 0;position:relative;z-index:2}
 .section--tint{
   background:
     radial-gradient(900px 420px at 80% 0%,rgba(231,182,90,.06),transparent 70%),
@@ -329,6 +329,7 @@ button{font-family:inherit}
 .hero__bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero__photo{
   position:absolute;inset:-8%;
+  animation:kb 26s ease-in-out infinite alternate;
   background-image:url("img/hero.jpg");
   background-size:cover;
   background-position:center 40%;
@@ -365,7 +366,17 @@ button{font-family:inherit}
   opacity:.4;
 }
 
+.hero__corner{
+  position:absolute;width:46px;height:46px;pointer-events:none;opacity:.55;
+  border-color:rgba(231,182,90,.65);
+}
+.hero__corner--tl{top:34px;inset-inline-start:clamp(10px,2vw,26px);border-top:1px solid;border-left:1px solid;border-radius:2px 0 0 0}
+.hero__corner--tr{top:34px;inset-inline-end:clamp(10px,2vw,26px);border-top:1px solid;border-right:1px solid;border-radius:0 2px 0 0}
+.hero__corner--bl{bottom:34px;inset-inline-start:clamp(10px,2vw,26px);border-bottom:1px solid;border-left:1px solid;border-radius:0 0 0 2px}
+.hero__corner--br{bottom:34px;inset-inline-end:clamp(10px,2vw,26px);border-bottom:1px solid;border-right:1px solid;border-radius:0 0 2px 0}
+
 .hero__inner{
+  position:relative;
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
   gap:clamp(20px,4vw,60px);
@@ -373,12 +384,21 @@ button{font-family:inherit}
 }
 
 .hero__title{margin:0 0 22px;display:flex;flex-direction:column;gap:6px}
+.hero__title-big{animation:titleIn 1.25s var(--ease) .1s both,shine 11s linear 1.5s infinite}
+.hero__title-sub{animation:fadeUp .9s var(--ease) .5s both}
+.hero__lede{animation:fadeUp .9s var(--ease) .62s both}
+.hero__actions{animation:fadeUp .9s var(--ease) .74s both}
+.hero__stats{animation:fadeUp .9s var(--ease) .86s both}
+.hero .eyebrow{animation:fadeUp .8s var(--ease) .05s both}
+.hero__side{animation:fadeIn 1.6s var(--ease) .5s both}
 .hero__title-big{
   font-family:var(--font-display);
   font-size:clamp(74px,15vw,190px);
   line-height:.9;
   font-weight:700;
-  background:linear-gradient(180deg,#FFF6E2 8%,var(--gold-2) 42%,var(--gold) 62%,var(--gold-3) 100%);
+  background:linear-gradient(100deg,#FFF6E2 0%,var(--gold-2) 26%,#FFFDF6 40%,var(--gold) 58%,var(--gold-3) 100%);
+  background-size:260% 100%;
+  background-position:0% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 20px 60px rgba(231,182,90,.28));
   letter-spacing:-2px;
@@ -538,6 +558,15 @@ button{font-family:inherit}
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(14px,2vw,24px);
 }
+.stage,.course,.doc{
+  --mx:50%;--my:0%;
+}
+.stage::after,.course::before,.doc::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(280px 220px at var(--mx) var(--my),rgba(231,182,90,.14),transparent 70%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.stage:hover::after,.course:hover::before,.doc:hover::after{opacity:1}
 .stage{
   position:relative;
   padding:clamp(24px,3vw,34px);
@@ -580,9 +609,8 @@ button{font-family:inherit}
     linear-gradient(170deg,rgba(24,32,46,.96),rgba(9,13,20,.98));
   box-shadow:0 30px 70px -40px rgba(231,182,90,.45);
 }
-.stage--featured::after{
-  content:"الأكثر حجزًا";
-  position:absolute;top:18px;inset-inline-end:18px;
+.stage__tag{
+  position:absolute;top:18px;inset-inline-end:18px;z-index:3;
   font-size:11px;font-weight:700;
   padding:5px 11px;border-radius:999px;
   color:#1A1206;background:linear-gradient(135deg,var(--gold-2),var(--gold));
@@ -754,8 +782,8 @@ button{font-family:inherit}
   content:"";position:absolute;inset:0;
   background-image:
     radial-gradient(120% 90% at 50% 120%,rgba(231,182,90,.18),transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 6l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='none' stroke='%23E7B65A' stroke-width='.8' opacity='.35'/%3E%3C/svg%3E");
-  opacity:.55;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 8l9 28 28 9-28 9-9 28-9-28-28-9 28-9z' fill='none' stroke='%23E7B65A' stroke-width='.7' opacity='.3'/%3E%3C/svg%3E");
+  opacity:.32;
 }
 .video__play{
   position:relative;z-index:2;
@@ -785,6 +813,67 @@ button{font-family:inherit}
 }
 .video h3{margin:0 0 4px;font-size:16.5px;font-weight:800}
 .video p{margin:0;font-size:13.5px;color:#8E9AAE}
+
+/* ---------- بانر الكلمة ---------- */
+.statement{
+  position:relative;z-index:2;
+  padding:clamp(70px,10vw,140px) 0;
+  overflow:hidden;
+  border-block:1px solid var(--line);
+  text-align:center;
+}
+.statement__bg{
+  position:absolute;inset:0;
+  background-image:url("img/statement.jpg");
+  background-size:cover;background-position:center 45%;
+  filter:grayscale(.62) contrast(1.05) brightness(.32) blur(.6px);
+  transform:scale(1.06);
+}
+.statement::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(720px 340px at 50% 45%,rgba(231,182,90,.16),transparent 72%),
+    radial-gradient(120% 110% at 50% 50%,transparent 25%,rgba(6,8,14,.85) 100%),
+    linear-gradient(180deg,rgba(6,8,14,.94),rgba(6,8,14,.84) 45%,rgba(6,8,14,.97));
+}
+.statement__inner{position:relative}
+.statement__line{
+  margin:0;font-family:var(--font-display);
+  font-size:clamp(24px,3.6vw,42px);
+  line-height:1.5;color:#F6F1E6;
+  text-shadow:0 6px 34px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.6);
+}
+.statement__line--big{
+  font-size:clamp(34px,5.6vw,66px);
+  color:#fff;
+}
+.statement__line em{
+  font-style:normal;
+  color:#F7D9A0;
+  -webkit-text-fill-color:#F7D9A0;
+  background:none;
+  filter:drop-shadow(0 0 26px rgba(231,182,90,.45)) drop-shadow(0 4px 16px rgba(0,0,0,.7));
+}
+.statement__rule{
+  display:block;width:78px;height:1px;margin:30px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ---------- زر الرجوع ---------- */
+.to-top{
+  position:fixed;inset-inline-end:20px;bottom:22px;z-index:44;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(231,182,90,.4);
+  background:rgba(8,12,19,.8);color:var(--gold-2);
+  cursor:pointer;backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease),background .3s;
+}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:rgba(231,182,90,.16)}
+.to-top svg{width:20px;height:20px}
+body:has(.mobile-cta) .to-top{bottom:86px}
 
 /* ---------- الخطوات ---------- */
 .steps{
@@ -1014,15 +1103,20 @@ button{font-family:inherit}
 .paper p{margin:0;font-size:14px;color:#2A3442;line-height:1.9}
 
 /* ---------- حركة الظهور ---------- */
-[data-reveal]{
+html.js [data-reveal]{
   opacity:0;
   transform:translateY(22px);
   transition:opacity .8s var(--ease),transform .8s var(--ease);
   transition-delay:var(--d,0s);
 }
-[data-reveal].is-in{opacity:1;transform:none}
+html.js [data-reveal].is-in{opacity:1;transform:none}
 
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes titleIn{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{opacity:1;clip-path:inset(0 0 -12% 0);transform:none}}
+@keyframes kb{from{scale:1.03}to{scale:1.13}}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-40% 0}}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
@@ -1069,6 +1163,8 @@ button{font-family:inherit}
   .step p{margin-top:-12px}
   .mobile-cta{display:block}
   body{padding-bottom:74px}
+  .hero__corner{display:none}
+  .to-top{bottom:84px;inset-inline-end:14px}
   .sched__list li{grid-template-columns:96px 84px 1fr;gap:8px;padding:15px 2px}
   .sched__day{font-size:16px}
   .sched__time{font-size:14.5px}

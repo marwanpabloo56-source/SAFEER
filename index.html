@@ -13,7 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script>document.documentElement.className+=' js';</script>
 </head>
 <body>
 
@@ -69,10 +71,14 @@
     </div>
 
     <div class="wrap hero__inner">
+      <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+      <span class="hero__corner hero__corner--tr" aria-hidden="true"></span>
+      <span class="hero__corner hero__corner--bl" aria-hidden="true"></span>
+      <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
       <div class="hero__copy">
         <p class="eyebrow" data-reveal><span>منصة تعليمية</span></p>
 
-        <h1 class="hero__title" data-reveal style="--d:.08s">
+        <h1 class="hero__title">
           <span class="hero__title-big">السفير</span>
           <span class="hero__title-sub">الأستاذ محمود عصام</span>
         </h1>
@@ -200,6 +206,7 @@
         </article>
 
         <article class="stage stage--featured" data-reveal style="--d:.08s">
+          <span class="stage__tag">الأكثر حجزًا</span>
           <span class="stage__num">02</span>
           <h3>تانية ثانوي</h3>
           <p>المنهج مع حل الأسئلة، وامتحانات بتقيس مستواك أول بأول.</p>
@@ -426,6 +433,17 @@
     </div>
   </section>
 
+
+  <!-- بانر الكلمة -->
+  <section class="statement" aria-label="كلمة المنصة">
+    <div class="statement__bg" aria-hidden="true"></div>
+    <div class="wrap statement__inner">
+      <p class="statement__line" data-reveal>الحصة مش بتخلص لما الجرس يضرب —</p>
+      <p class="statement__line statement__line--big" data-reveal style="--d:.1s">بتخلص لما <em>تفهم</em>.</p>
+      <span class="statement__rule" aria-hidden="true"></span>
+    </div>
+  </section>
+
   <!-- إزاي بتشتغل -->
   <section class="section" id="how">
     <div class="wrap">
@@ -588,6 +606,10 @@
 </footer>
 
 <!-- شريط الموبايل -->
+<button class="to-top" id="toTop" type="button" aria-label="ارجع لفوق">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="mobile-cta">
   <a class="btn btn--gold btn--full" href="#booking">احجز مكانك</a>
 </div>
@@ -699,8 +721,8 @@
   <a class="btn btn--gold btn--full" href="#booking" data-close-modal>احجز مكانك</a>
 </template>
 
-<noscript><style>.reveal{opacity:1 !important;transform:none !important}.mobile-cta{display:none}</style></noscript>
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}.mobile-cta{display:none}</style></noscript>
 
-<script src="assets/app.js?v=1"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>

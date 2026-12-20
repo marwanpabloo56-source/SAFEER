@@ -269,6 +269,28 @@
     });
   }
 
+  /* ---------- ضوء الماوس على الكروت ---------- */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('.stage, .course, .doc').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- زر الرجوع لفوق ---------- */
+  var toTop = $('#toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('is-on', (window.pageYOffset || 0) > 700);
+    }, { passive: true });
+  }
+
   /* ---------- سنة الفوتر ---------- */
   var y = new Date().getFullYear();
   var credit = $('.footer__credit');
