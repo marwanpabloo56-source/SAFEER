@@ -913,3 +913,23 @@ h1,h2,h3,h4{letter-spacing:0}
   filter:drop-shadow(4px 5px 0 rgba(10,3,34,.9));
 }
 .wordmark .wm-band{bottom:-.05em;height:.065em}
+
+/* ---------- تصحيحات الموبايل واللوجو ---------- */
+/* اللوجو الصغير: لون واحد نضيف بدل الجراديينت اللي كان بيبان كخط بينك */
+.brand__txt b,.footer__brand b{
+  background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  color:var(--cream);
+  -webkit-text-fill-color:var(--cream);
+}
+.brand__txt b{font-size:1.34rem}
+/* العلامة الكبيرة: تبان كاملة على شاشة 390 وأصغر */
+.hero__title{overflow:visible}
+.wordmark{max-width:100%;white-space:nowrap}
+@media (max-width:560px){
+  .wordmark--hero{font-size:clamp(1.9rem,11.4vw,3.1rem)}
+  .hero__title-sub{font-size:.95rem}
+}
+@media (max-width:390px){
+  .wordmark--hero{font-size:clamp(1.7rem,10.6vw,2.6rem)}
+}
