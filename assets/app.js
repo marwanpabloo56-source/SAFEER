@@ -7,6 +7,8 @@
      whatsapp: أرقام بصيغة دولية من غير + أو مسافات (مثال: 201012345678)
   */
   var CONFIG = {
+    /* رقم واتساب الأستاذ بالصيغة الدولية من غير + أو مسافات، مثال: '201012345678'
+       أول ما الرقم يتحط هنا، كل أزرار «احجز مع السفير» بتفتح واتساب على طول. */
     whatsapp: '',
     scheduleNote: 'الحصص في سنتر حدائق القبة'
   };
@@ -284,6 +286,17 @@
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
+    });
+  }
+
+  /* ---------- أزرار «احجز مع السفير» على واتساب ---------- */
+  var waLinks = $$('[data-wa]');
+  if (CONFIG.whatsapp && waLinks.length) {
+    var waMsg = encodeURIComponent('السلام عليكم، عايز أحجز مع الأستاذ محمود عصام — منصة السفير');
+    waLinks.forEach(function (a) {
+      a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + waMsg;
+      a.target = '_blank';
+      a.rel = 'noopener';
     });
   }
 
