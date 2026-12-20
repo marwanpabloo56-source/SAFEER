@@ -933,3 +933,11 @@ h1,h2,h3,h4{letter-spacing:0}
 @media (max-width:390px){
   .wordmark--hero{font-size:clamp(1.7rem,10.6vw,2.6rem)}
 }
+
+/* العلامة على الموبايل: تتصغر أكتر والنجمة تفضل جوه الإطار */
+.hero__copy{min-width:0;max-width:100%}
+@media (max-width:560px){
+  .wordmark--hero{font-size:clamp(1.6rem,10vw,2.6rem)}
+  .wordmark .wm-star{inset-inline-start:0;top:-.02em;width:.24em;height:.24em}
+  .wordmark .wm-band{inset-inline:0}
+}
