@@ -269,6 +269,13 @@
     });
   }
 
+  /* ---------- شبكة أمان: المحتوى يظهر مهما حصل ---------- */
+  window.setTimeout(function () {
+    $$('.hero__title-big, .hero__title-sub, .hero__lede, .hero__actions, .hero__stats, .hero .eyebrow, .hero__side')
+      .forEach(function (el) { el.style.animation = 'none'; });
+    $$('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+  }, 2400);
+
   /* ---------- ضوء الماوس على الكروت ---------- */
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
     $$('.stage, .course, .doc').forEach(function (card) {
