@@ -849,3 +849,8 @@ h1,h2,h3,h4{letter-spacing:0}
 }
 .stage__tag{position:static;align-self:flex-start;margin-bottom:4px;transform:rotate(-3deg)}
 .stage--featured .stage__num{margin-top:0}
+.stage--featured .stage__num{color:rgba(198,255,46,.6);-webkit-text-stroke:0}
+@media (max-width:520px){
+  .wordmark--hero{font-size:clamp(2.6rem,14.5vw,4rem)}
+  .wordmark .wm-band{bottom:.04em;height:.08em}
+}
