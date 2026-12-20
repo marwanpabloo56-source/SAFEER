@@ -860,3 +860,4 @@ h1,h2,h3,h4{letter-spacing:0}
   .demo-bar{padding:8px 34px;font-size:.68rem}
   .hero .eyebrow{margin-bottom:14px}
 }
+.stage--featured .stage__num{display:none}
