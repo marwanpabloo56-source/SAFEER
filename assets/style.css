@@ -830,3 +830,10 @@ h1,h2,h3,h4{letter-spacing:0}
   color:transparent;
 }
 .course__no{font-size:1.35rem;letter-spacing:-.02em}
+
+/* ---------- تصحيحات تانية ---------- */
+.ticks li{padding:11px 16px;padding-inline-start:46px}
+.h2 em{color:var(--lime)}
+.h2 em::after{inset-inline:0;bottom:-.06em;height:.1em;background:linear-gradient(90deg,var(--pink),var(--orange));transform:rotate(-1deg);z-index:0}
+.stage--featured .stage__num{margin-top:30px}
+.stage__tag{top:14px;inset-inline-start:auto;inset-inline-end:16px}
