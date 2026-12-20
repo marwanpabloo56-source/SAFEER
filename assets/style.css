@@ -847,3 +847,5 @@ h1,h2,h3,h4{letter-spacing:0}
   .hero .eyebrow{margin-bottom:10px}
   .hero__title-sub{font-size:1rem;padding:5px 16px}
 }
+.stage__tag{position:static;align-self:flex-start;margin-bottom:4px;transform:rotate(-3deg)}
+.stage--featured .stage__num{margin-top:0}
