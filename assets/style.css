@@ -861,3 +861,20 @@ h1,h2,h3,h4{letter-spacing:0}
   .hero .eyebrow{margin-bottom:14px}
 }
 .stage--featured .stage__num{display:none}
+
+/* ---------- العلامة: إزالة الحدود السميكة اللي كانت بتكسر الحروف ---------- */
+.wordmark .wm{
+  -webkit-text-stroke:0;
+  background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 44%,#E4FF9B 76%,var(--lime) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(5px 6px 0 rgba(10,3,34,.95));
+  letter-spacing:0;
+}
+.wordmark .wm-ghost{display:none}
+.wordmark .wm-band{
+  bottom:-.02em;height:.075em;inset-inline:-.02em;
+  transform:rotate(-1.4deg);opacity:1;
+}
+@media (max-width:860px){
+  .wordmark .wm{filter:drop-shadow(3px 4px 0 rgba(10,3,34,.95))}
+}

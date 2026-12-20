@@ -91,6 +91,12 @@
       });
     }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(function (el) { io.observe(el); });
+    /* كشف فوري لأي عنصر ظاهر في أول شاشة (من غير انتظار السكرول) */
+    var vh = window.innerHeight || 800;
+    reveals.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add('is-in');
+    });
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
