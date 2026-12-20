@@ -854,3 +854,9 @@ h1,h2,h3,h4{letter-spacing:0}
   .wordmark--hero{font-size:clamp(2.6rem,14.5vw,4rem)}
   .wordmark .wm-band{bottom:.04em;height:.08em}
 }
+@media (max-width:860px){
+  .hero__badge{display:none}
+  .hero__side{margin-top:24px}
+  .demo-bar{padding:8px 34px;font-size:.68rem}
+  .hero .eyebrow{margin-bottom:14px}
+}
