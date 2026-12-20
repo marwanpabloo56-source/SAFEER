@@ -837,3 +837,6 @@ h1,h2,h3,h4{letter-spacing:0}
 .h2 em::after{inset-inline:0;bottom:-.06em;height:.1em;background:linear-gradient(90deg,var(--pink),var(--orange));transform:rotate(-1deg);z-index:0}
 .stage--featured .stage__num{margin-top:30px}
 .stage__tag{top:14px;inset-inline-start:auto;inset-inline-end:16px}
+.statement__line em::after{bottom:-.12em;height:.08em;inset-inline:-2px;background:var(--pink)}
+.stage--featured .stage__num{margin-top:46px}
+.stage__num{text-align:start}
