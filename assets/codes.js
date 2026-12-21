@@ -50,7 +50,7 @@
   /* بيرجّع 'g1' أو 'g2' أو 'g3' أو null */
   function check(code) {
     var c = normalize(code);
-    if (c.length !== 9 || c.slice(0, 2) !== 'SF') return null;
+    if (c.length !== 10 || c.slice(0, 2) !== 'SF') return null;
     var g = c.charAt(2);
     if (g !== '1' && g !== '2' && g !== '3') return null;
     var serial = c.slice(3, 7);
@@ -64,7 +64,7 @@
 
   function pretty(code) {
     var c = normalize(code);
-    if (c.length !== 9) return String(code || '');
+    if (c.length !== 10) return String(code || '');
     return 'SF-' + c.charAt(2) + '-' + c.slice(3, 7) + '-' + c.slice(7);
   }
 
