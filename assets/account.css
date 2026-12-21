@@ -230,7 +230,7 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 /* ============================================================
    موبايل مريح: خطوط ومسافات أصغر (390 و 360 بكسل)
    ============================================================ */
-.has-session .gate{display:none !important}
+html.has-session body:not(.is-gated) .gate{display:none !important}
 
 .hdr-logout{
   display:none;align-items:center;gap:6px;
