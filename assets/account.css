@@ -318,3 +318,12 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
   .hero__actions .btn{flex:1 1 100%}
   .gate__card{padding:14px}
 }
+
+/* منع أي تمدد أفقي على الموبايل */
+html,body{max-width:100%;overflow-x:hidden}
+.marquee{overflow:hidden;width:100%}
+.progress,.mobile-cta{max-width:100vw}
+@media (max-width:640px){
+  .mobile-cta{inset-inline:0;padding:8px 10px}
+  .mobile-cta .btn{max-width:100%}
+}
