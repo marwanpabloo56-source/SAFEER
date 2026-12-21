@@ -300,7 +300,7 @@
     if (acctChip) {
       acctChip.classList.toggle('is-on', logged);
       acctChip.innerHTML = logged
-        ? 'أهلاً <b>' + firstName(student.name) + '</b> · ' + GRADES[student.grade]
+        ? 'أهلاً <b>' + firstName(student.name) + '</b><span class="chip-grade"> · ' + GRADES[student.grade] + '</span>'
         : 'ادخل المنصة';
     }
     if (logged && dash) {
