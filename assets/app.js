@@ -308,6 +308,7 @@
       if (c) c.textContent = CODES ? CODES.pretty(student.code) : student.code;
       var p1 = $('#dashPhone'); if (p1) p1.textContent = student.phone;
       var p2 = $('#dashParent'); if (p2) p2.textContent = student.parentPhone;
+      var p3 = $('#dashCenter'); if (p3) p3.textContent = student.center || '—';
     }
     paintVideos();
     if (logged) { filterGrade(student.grade); setGate(false); }
@@ -380,6 +381,7 @@
       var phone = ($('#lPhone') || {}).value || '';
       var parent = ($('#lParent') || {}).value || '';
       var codeRaw = ($('#lCode') || {}).value || '';
+      var center = (($('#lCenter') || {}).value || '').trim();
       var picked = ($('input[name="lGrade"]:checked', loginForm) || {}).value || '';
       name = name.trim(); phone = phone.trim(); parent = parent.trim();
 
@@ -387,6 +389,7 @@
       if (name.length < 2) { setErr('lName', 'اكتب اسمك بالكامل'); ok = false; } else setErr('lName', '');
       if (!validPhone(phone)) { setErr('lPhone', 'اكتب رقم موبايل صحيح'); ok = false; } else setErr('lPhone', '');
       if (!validPhone(parent)) { setErr('lParent', 'اكتب رقم ولي الأمر'); ok = false; } else setErr('lParent', '');
+      if (!center) { setErr('lCenter', 'اختار السنتر'); ok = false; } else setErr('lCenter', '');
       if (!picked) { setErr('lGrade', 'اختار صفك'); ok = false; } else setErr('lGrade', '');
       if (!ok) { msg('لسه ناقص بيانات — كمّلها كلها الأول.', 'err'); return; }
 
@@ -398,7 +401,7 @@
       var codeGrade = CODES.check(codeRaw);
       if (!codeGrade) {
         setErr('lCode', 'الكود غلط');
-        msg('الكود ده مش مظبوط. راجع الحروف والأرقام زي ما الأستاذ باعتهملك بالظبط (مثال: SF-2-8K3P-Q7M).', 'err');
+        msg('الكود ده مش مظبوط. الكود أرقام بس من ١٠ لـ١٥ رقم — راجع الأرقام زي ما الأستاذ بعتهالك بالظبط.', 'err');
         return;
       }
       if (isUsed(codeRaw)) {
@@ -417,6 +420,7 @@
       markUsed(codeRaw);
       saveStudent({
         name: name, phone: phone, parentPhone: parent,
+        center: center,
         grade: codeGrade,
         code: CODES.pretty(codeRaw),
         at: new Date().toISOString()
