@@ -182,3 +182,7 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
   .gate{padding:10px;align-items:start}
   .gate__card{border-radius:24px;box-shadow:8px 8px 0 var(--pink);margin-block:14px}
 }
+
+/* الفيديو المفتوح: شيل أيقونة القفل */
+.video.is-open .video__lock{display:none}
+.video.is-open .video__tag{background:var(--lime)}
