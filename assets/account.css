@@ -226,3 +226,95 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
   .hero__photo{background-size:cover;background-position:14% center;opacity:.8}
   .hero__veil{background:linear-gradient(180deg,rgba(10,3,34,.5) 0%,rgba(10,3,34,.2) 38%,rgba(10,3,34,.86) 72%,var(--ink) 96%)}
 }
+
+/* ============================================================
+   موبايل مريح: خطوط ومسافات أصغر (390 و 360 بكسل)
+   ============================================================ */
+.has-session .gate{display:none !important}
+
+.hdr-logout{
+  display:none;align-items:center;gap:6px;
+  font-family:var(--font-disp);font-weight:900;font-size:.78rem;
+  background:transparent;color:var(--cream);border:2.5px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap;
+}
+.hdr-logout.is-on{display:inline-flex}
+.hdr-logout:hover{border-color:var(--pink);color:var(--pink)}
+
+@media (max-width:640px){
+  body{font-size:15px;line-height:1.7}
+  .wrap{width:min(100% - 24px,var(--wrap))}
+
+  .hero{padding:18px 0 34px;min-height:auto}
+  .hero__title-big .wm{font-size:34px}
+  .hero__slogan{font-size:16px;padding:2px 12px 3px}
+  .hero__title-sub{font-size:13px}
+  .hero__lede{font-size:14px;line-height:1.75;margin-top:16px}
+  .hero__actions{gap:8px;margin-top:16px}
+  .hero__actions .btn{flex:1 1 46%;padding:12px 14px;font-size:14px}
+  .hero__stats{gap:8px;margin-top:18px}
+  .hero__stats li{padding:8px 10px}
+  .hero__stats b{font-size:15px}
+  .hero__stats span{font-size:10.5px}
+  .eyebrow{font-size:11.5px;padding:4px 12px}
+
+  .section{padding:34px 0}
+  .section__head{margin-bottom:20px}
+  .h2{font-size:23px;line-height:1.25}
+  .section__lede{font-size:13.5px;line-height:1.7;margin-top:8px}
+
+  .btn{padding:12px 18px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
+  .btn--sm{padding:8px 14px;font-size:12.5px}
+  .btn svg{width:16px;height:16px}
+
+  .stages,.courses,.lib,.videos,.steps{gap:12px}
+  .stage,.course,.doc{padding:16px;border-radius:20px;box-shadow:6px 6px 0 var(--pink)}
+  .stage h3,.course h3{font-size:1.12rem}
+  .stage p,.course p,.doc p{font-size:.82rem;line-height:1.65}
+  .stage ul li,.ticks li{font-size:.8rem}
+  .course__meta div{padding:6px 8px}
+  .doc__ico{width:38px;height:38px}
+
+  .sched__tabs{gap:6px;margin-bottom:14px}
+  .sched__tab{padding:7px 14px;font-size:.8rem}
+  .sched__list li{padding:9px 11px}
+  .sched__time{font-size:.95rem;padding:3px 11px}
+  .sched__note{font-size:.76rem}
+  .sched__foot{font-size:.78rem}
+
+  .video h3{font-size:.92rem;margin-top:9px}
+  .video p,.video__grade{font-size:.76rem}
+  .video__cta{font-size:.75rem}
+  .video__tag{font-size:.66rem;padding:2px 8px}
+  .video__dur{font-size:.68rem}
+
+  .account__card,.gate__card{border-radius:22px;box-shadow:8px 8px 0 var(--pink);padding:16px}
+  .step-f{gap:10px}
+  .step-f__row{grid-template-columns:26px 1fr;gap:8px}
+  .step-f__no{width:26px;height:26px;font-size:.8rem;box-shadow:2px 2px 0 var(--ink)}
+  .gate__title{font-size:1.25rem}
+  .gate__sub,.gate__foot{font-size:.78rem}
+  .gate__brand b{font-size:1.1rem}
+  .gate__mark{width:36px;height:36px}
+  .field label{font-size:.78rem;margin-bottom:5px}
+  .field input,.field select,.account__card .field input,.account__card .field select{padding:10px 12px;font-size:.9rem}
+  .grade-pick label{padding:9px 6px;font-size:.78rem}
+  .form__note{font-size:.7rem}
+
+  .booking__grid{gap:18px}
+  .footer__inner{gap:14px;padding:22px 0}
+  .mobile-cta .btn{padding:12px;font-size:14px}
+  .demo-bar p{font-size:.7rem}
+  .marquee__track span{font-size:1rem}
+  .statement{padding:44px 0}
+  .statement__line--big{font-size:1.9rem}
+}
+
+@media (max-width:400px){
+  body{font-size:14.5px}
+  .hero__title-big .wm{font-size:30px}
+  .h2{font-size:21px}
+  .section{padding:28px 0}
+  .hero__actions .btn{flex:1 1 100%}
+  .gate__card{padding:14px}
+}
