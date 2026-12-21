@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero.jpg">
 <link rel="stylesheet" href="assets/style.css?v=21">
-<link rel="stylesheet" href="assets/account.css?v=2">
+<link rel="stylesheet" href="assets/account.css?v=3">
 <script>document.documentElement.className+=' js';</script>
 <script type="application/ld+json">
 {
@@ -153,6 +153,20 @@
       <div class="step-f__row">
         <span class="step-f__no">٤</span>
         <div class="field">
+          <label for="lCenter">السنتر</label>
+          <select id="lCenter" name="center">
+            <option value="">اختار السنتر</option>
+            <option>حدائق القبة</option>
+            <option>أونلاين</option>
+            <option>سنتر تاني</option>
+          </select>
+          <small class="err" data-err="lCenter"></small>
+        </div>
+      </div>
+
+      <div class="step-f__row">
+        <span class="step-f__no">٥</span>
+        <div class="field">
           <label>صفك</label>
           <div class="grade-pick">
             <label><input type="radio" name="lGrade" value="g1"><span>أولى إعدادي</span></label>
@@ -164,10 +178,10 @@
       </div>
 
       <div class="step-f__row">
-        <span class="step-f__no">٥</span>
+        <span class="step-f__no">٦</span>
         <div class="field">
           <label for="lCode">كود الاشتراك</label>
-          <input id="lCode" name="code" type="text" class="code-input" inputmode="text" autocomplete="off" spellcheck="false" placeholder="SF-1-XXXX-XXX">
+          <input id="lCode" name="code" type="tel" class="code-input" inputmode="numeric" maxlength="15" autocomplete="off" spellcheck="false" placeholder="١٠ أرقام">
           <small class="err" data-err="lCode"></small>
         </div>
       </div>
@@ -190,6 +204,7 @@
         <li>الكود <span id="dashCode">—</span></li>
         <li>تليفونك <span id="dashPhone">—</span></li>
         <li>ولي الأمر <span id="dashParent">—</span></li>
+        <li>السنتر <span id="dashCenter">—</span></li>
       </ul>
       <button class="btn btn--gold btn--full" type="button" id="goVideos">روح لحصص صفك</button>
       <button class="btn btn--line btn--full" type="button" id="logoutBtn" style="margin-top:10px">خروج</button>
@@ -200,7 +215,7 @@
 
     <p class="gate__foot">
       مش معاك كود؟ الكود بيتاخد من الأستاذ في السنتر أو على واتساب.
-      <span class="gate__note">الكود بيشتغل على صف واحد بس — ومرة واحدة.</span>
+      الكود بيشتغل على صف واحد بس، ومرة واحدة.
     </p>
   </div>
 </div>
@@ -850,7 +865,6 @@
 
     <div class="footer__meta">
       <p>سنتر حدائق القبة — القاهرة</p>
-      <p class="footer__credit">تصميم وتطوير <b>PABLOX</b></p>
     </div>
   </div>
 </footer>
@@ -973,7 +987,7 @@
 
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}.mobile-cta{display:none}</style></noscript>
 
-<script src="assets/codes.js?v=2"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/codes.js?v=3"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
