@@ -8,7 +8,8 @@
        أول ما الرقم يتحط هنا، كل أزرار «احجز مع السفير» بتفتح واتساب على طول. */
     whatsapp: '',
     scheduleNote: 'الحصص في سنتر حدائق القبة',
-    storeKey: 'safeer.student.v1'
+    storeKey: 'safeer.student.v1',
+    usedKey: 'safeer.used.v1'
   };
 
   var GRADES = { g1: 'أولى إعدادي', g2: 'تانية إعدادي', g3: 'تالتة إعدادي' };
@@ -215,6 +216,29 @@
     student = null;
   }
 
+  /* الأكواد اللي اتستخدمت على الجهاز ده — الكود مبيشتغلش مرتين */
+  function readUsed() {
+    try {
+      var raw = window.localStorage.getItem(CONFIG.usedKey);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function markUsed(code) {
+    var key = CODES ? CODES.normalize(code) : String(code || '');
+    var arr = readUsed();
+    if (arr.indexOf(key) === -1) {
+      arr.push(key);
+      try { window.localStorage.setItem(CONFIG.usedKey, JSON.stringify(arr)); } catch (e) {}
+    }
+  }
+
+  function isUsed(code) {
+    var key = CODES ? CODES.normalize(code) : String(code || '');
+    return readUsed().indexOf(key) !== -1;
+  }
+
   function validPhone(v) {
     var d = String(v || '').replace(/[^\d]/g, '');
     return d.length >= 10 && d.length <= 15;
@@ -377,6 +401,11 @@
         msg('الكود ده مش مظبوط. راجع الحروف والأرقام زي ما الأستاذ باعتهملك بالظبط (مثال: SF-2-8K3P-Q7M).', 'err');
         return;
       }
+      if (isUsed(codeRaw)) {
+        setErr('lCode', 'الكود مستخدم');
+        msg('الكود ده اتستخدم قبل كده على الجهاز ده، ومينفعش يتسجل تاني. لو الكود بتاعك وإنت غيّرت جهاز، كلم الأستاذ.', 'err');
+        return;
+      }
       if (codeGrade !== picked) {
         setErr('lCode', 'الكود لصف تاني');
         msg('الكود ده بتاع ' + GRADES[codeGrade] + '، وإنت مختار ' + GRADES[picked] +
@@ -385,6 +414,7 @@
       }
       setErr('lCode', '');
 
+      markUsed(codeRaw);
       saveStudent({
         name: name, phone: phone, parentPhone: parent,
         grade: codeGrade,
@@ -405,6 +435,7 @@
   var logoutBtn = $('#logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', function () {
+      if (!window.confirm('لو خرجت، الكود اللي دخلت بيه مش هينفع تاني على الجهاز ده. متأكد؟')) return;
       dropStudent();
       renderStudent();
       clearMsg();
