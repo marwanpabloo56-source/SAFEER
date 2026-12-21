@@ -465,7 +465,7 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 /* ===== شخصية على بوسترات الحصص المقفولة ===== */
 .video__poster{position:relative}
 .video.is-locked .video__poster::after{
-  content:"";position:absolute;bottom:-18px;inset-inline-start:12px;
+  content:"";position:absolute;bottom:-16px;inset-inline-end:14px;
   width:78px;aspect-ratio:4/5;
   background:url("img/char-boss.jpg") center/contain no-repeat;
   filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));
