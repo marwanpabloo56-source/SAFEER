@@ -262,16 +262,24 @@
 
   function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || 'طالب'; }
 
+  /* الدخول مش بوابة على المنصة — الحساب صفحة عادية في القايمة */
   function setGate(open) {
-    if (!gateEl) return;
-    document.documentElement.classList.toggle('has-session', !open && !!student);
-    gateEl.hidden = !open;
-    document.body.classList.toggle('is-gated', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) {
-      var first = $('#lName');
-      if (first && loginForm && !loginForm.hidden) setTimeout(function () { first.focus(); }, 250);
-    }
+    document.body.classList.remove('is-gated');
+    document.body.style.overflow = '';
+    if (open && window.SAFEER_GO) window.SAFEER_GO('account', true);
+  }
+
+  function resetGrades() {
+    $$('.stage[data-grade]').forEach(function (el) { el.style.display = ''; });
+    $$('.video[data-grade]').forEach(function (v) { v.style.display = ''; });
+    $$('.sched__tab[data-grade]').forEach(function (t, i) {
+      t.style.display = '';
+      var on = i === 0;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById(t.getAttribute('data-tab'));
+      if (panel) panel.classList.toggle('is-active', on);
+    });
   }
 
   /* بيقفل المنصة على صف الطالب: كروت الصفوف والجدول والفيديوهات */
@@ -302,7 +310,7 @@
       acctChip.classList.toggle('is-on', logged);
       acctChip.innerHTML = logged
         ? 'أهلاً <b>' + firstName(student.name) + '</b><span class="chip-grade"> · ' + GRADES[student.grade] + '</span>'
-        : 'ادخل المنصة';
+        : 'دخول الطلاب';
     }
     if (logged && dash) {
       var g = $('#dashGrade'); if (g) g.textContent = GRADES[student.grade];
@@ -314,8 +322,8 @@
       var p3 = $('#dashCenter'); if (p3) p3.textContent = student.center || '—';
     }
     paintVideos();
-    if (logged) { filterGrade(student.grade); setGate(false); }
-    else { setGate(true); }
+    if (logged) { filterGrade(student.grade); }
+    else { resetGrades(); }
   }
 
   /* ----- الفيديوهات ----- */
@@ -473,13 +481,15 @@
   }
 
   if (acctChip) {
-    acctChip.addEventListener('click', function () { setGate(true); });
+    acctChip.addEventListener('click', function () {
+      if (window.SAFEER_GO) window.SAFEER_GO('account', true);
+    });
   }
 
   $$('[data-open-gate]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      setGate(true);
+      if (window.SAFEER_GO) window.SAFEER_GO('account', true);
       closeNav();
     });
   });
