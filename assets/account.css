@@ -413,10 +413,11 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 /* ===== إصلاحات العرض: قائمة الموبايل + الهيدر + كارت البوستر ===== */
 @media (max-width:860px){
   #nav.is-open{
-    display:flex !important;flex-direction:column;align-items:stretch;justify-content:center;
-    gap:6px;position:fixed;inset:0;z-index:200;opacity:1;
-    background:linear-gradient(170deg,#1A0640 0%,#12032E 100%);
-    padding:82px 22px;overflow-y:auto;
+    display:flex !important;flex-direction:column;align-items:stretch;
+    gap:2px;position:fixed;top:66px;inset-inline:10px;z-index:500;opacity:1;
+    background:#150632;border:3px solid var(--lime);border-radius:20px;
+    padding:12px;max-height:76vh;overflow-y:auto;
+    box-shadow:0 20px 46px rgba(0,0,0,.6);
   }
   #nav.is-open a{
     font-family:var(--font-disp);font-weight:800;font-size:1.3rem;color:#FFF6E9;
