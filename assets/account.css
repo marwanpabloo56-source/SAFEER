@@ -405,7 +405,6 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 
 @media (max-width:760px){
   .tstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tcard:last-child{display:none}
   .tcard__ph{aspect-ratio:1/1;box-shadow:4px 4px 0 var(--pink)}
   .tcard__cap{font-size:.78rem}
 }
@@ -437,7 +436,6 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 
 
 /* ===== شخصيات السفير (سبريت 3×2) ===== */
-.tcard__ph{aspect-ratio:4/5}
 .tcard__ph.c1,.tcard__ph.c2,.tcard__ph.c3,.tcard__ph.c4,.tcard__ph.c5,.tcard__ph.c6{
   background-image:url("img/chars-sheet.jpg");
   background-size:300% 200%;
