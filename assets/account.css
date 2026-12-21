@@ -480,11 +480,12 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 
 /* ===== صفحة الحساب: الدخول مش بوابة على المنصة ===== */
 .gate-page{
-  position:relative;display:block;
+  position:relative;
   padding:clamp(22px,3.4vw,44px) 0;
   background:linear-gradient(160deg,var(--ink) 0%,#1b0640 55%,var(--ink) 100%);
   overflow:hidden;
 }
+.gate-page.is-page-on{display:block}
 .gate-page .gate__bg{position:absolute;inset:0;opacity:.5}
 .gate-page .wrap{position:relative;z-index:1}
 .gate-page .gate__card{margin:0 auto;max-width:540px}
