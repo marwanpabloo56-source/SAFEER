@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero.jpg">
 <link rel="stylesheet" href="assets/style.css?v=21">
-<link rel="stylesheet" href="assets/account.css?v=8">
+<link rel="stylesheet" href="assets/account.css?v=9">
 <script>document.documentElement.className+=' js';</script>
 <script type="application/ld+json">
 {
@@ -101,6 +101,13 @@
 
 </head>
 <body>
+<script>
+/* لو الطالب داخل قبل كده: اخفي شاشة الدخول فورًا قبل أي رسم */
+try{
+  var _s = localStorage.getItem('safeer.student.v1');
+  if(_s && JSON.parse(_s).grade){ document.documentElement.classList.add('has-session'); }
+}catch(e){}
+</script>
 
 <!-- بوابة الدخول بالكود -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
@@ -255,6 +262,7 @@
     </nav>
 
     <button class="acct-chip" id="acctChip" type="button">ادخل المنصة</button>
+    <button class="hdr-logout" id="hdrLogout" type="button">خروج</button>
     <a class="btn btn--gold btn--sm header__cta" href="#booking" data-wa>احجز مع السفير</a>
 
     <button class="burger" type="button" aria-label="القائمة" aria-expanded="false" id="burger">
@@ -988,6 +996,6 @@
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}.mobile-cta{display:none}</style></noscript>
 
 <script src="assets/codes.js?v=3"></script>
-<script src="assets/app.js?v=11"></script>
+<script src="assets/app.js?v=12"></script>
 </body>
 </html>
