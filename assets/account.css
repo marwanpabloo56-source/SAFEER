@@ -390,7 +390,7 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 
 /* ستريب الأستاذ: صورة وسطر تحتها */
 .tstrip-wrap{padding:clamp(26px,3.4vw,46px) 0 clamp(6px,1vw,14px)}
-.tstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.tstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .tcard{margin:0}
 .tcard__ph{
   position:relative;overflow:hidden;border-radius:16px;border:3px solid var(--ink);
@@ -434,3 +434,59 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
   .acct-chip{font-size:.78rem;padding:7px 12px}
 }
 .tcard--poster .tcard__ph img{object-fit:contain;background:#240A45;padding:6px}
+
+
+/* ===== شخصيات السفير (سبريت 3×2) ===== */
+.tcard__ph.c1,.tcard__ph.c2,.tcard__ph.c3,.tcard__ph.c4,.tcard__ph.c5,.tcard__ph.c6{
+  background-image:url("img/chars-sheet.jpg");
+  background-size:300% 200%;
+  background-repeat:no-repeat;
+  box-shadow:5px 5px 0 var(--pink);
+}
+.tcard__ph.c1{background-position:0% 0%}
+.tcard__ph.c2{background-position:50% 0%}
+.tcard__ph.c3{background-position:100% 0%}
+.tcard__ph.c4{background-position:0% 100%}
+.tcard__ph.c5{background-position:50% 100%}
+.tcard__ph.c6{background-position:100% 100%}
+.tcard__cap{font-size:.82rem}
+@media (max-width:980px){
+  .tstrip{
+    display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  }
+  .tstrip .tcard{flex:0 0 46%;scroll-snap-align:start}
+  .tcard__ph{aspect-ratio:4/5}
+}
+
+
+/* ===== بطاقة الأستاذ في الهيرو (صورة بورتريه) ===== */
+.hero__polaroid img{aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+
+/* ===== شخصية على بوسترات الحصص المقفولة ===== */
+.video__poster{position:relative}
+.video.is-locked .video__poster::after{
+  content:"";position:absolute;bottom:-18px;inset-inline-start:12px;
+  width:78px;aspect-ratio:4/5;
+  background:url("img/char-boss.jpg") center/contain no-repeat;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));
+  transform:rotate(-4deg);pointer-events:none;
+}
+.video.is-locked:nth-of-type(2n) .video__poster::after{background-image:url("img/char-hero.jpg")}
+.video.is-locked:nth-of-type(3n) .video__poster::after{background-image:url("img/char-ambassador.jpg")}
+@media (max-width:560px){
+  .video.is-locked .video__poster::after{width:56px;bottom:-14px;inset-inline-start:8px}
+}
+
+
+/* ===== صفحة الحساب: الدخول مش بوابة على المنصة ===== */
+.gate-page{
+  position:relative;display:block;
+  padding:clamp(22px,3.4vw,44px) 0;
+  background:linear-gradient(160deg,var(--ink) 0%,#1b0640 55%,var(--ink) 100%);
+  overflow:hidden;
+}
+.gate-page .gate__bg{position:absolute;inset:0;opacity:.5}
+.gate-page .wrap{position:relative;z-index:1}
+.gate-page .gate__card{margin:0 auto;max-width:540px}
+.gate-page .gate__title{font-size:clamp(1.25rem,3.2vw,1.7rem)}
