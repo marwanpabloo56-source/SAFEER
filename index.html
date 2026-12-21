@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero.jpg">
 <link rel="stylesheet" href="assets/style.css?v=21">
-<link rel="stylesheet" href="assets/account.css?v=18">
+<link rel="stylesheet" href="assets/account.css?v=19">
 <script>document.documentElement.className+=' js';</script>
 <script type="application/ld+json">
 {
@@ -274,7 +274,7 @@ try{
 <main id="top">
 
   <!-- الهيرو -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" data-page="home">
     <div class="hero__bg" aria-hidden="true">
       <div class="hero__photo"></div>
       <div class="hero__veil"></div>
@@ -357,15 +357,34 @@ try{
   </section>
 
   <!-- شريط متحرك -->
-  <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true" data-page="home">
     <div class="marquee__track">
       <span>نحو</span><i>✦</i><span>إعراب</span><i>✦</i><span>صرف</span><i>✦</i><span>بلاغة</span><i>✦</i><span>تعبير</span><i>✦</i><span>قراءة</span><i>✦</i>
       <span>نحو</span><i>✦</i><span>إعراب</span><i>✦</i><span>صرف</span><i>✦</i><span>بلاغة</span><i>✦</i><span>تعبير</span><i>✦</i><span>قراءة</span><i>✦</i>
     </div>
   </div>
 
+
+  <!-- ستريب الأستاذ: صورة + سطر تحت -->
+  <section class="tstrip-wrap" data-page="home" aria-label="السفير في سطور">
+    <div class="wrap tstrip">
+      <article class="tcard">
+        <div class="tcard__ph"><img src="assets/img/hero-poster.jpg" alt="الأستاذ محمود عصام — السفير" loading="lazy" width="900" height="1100"></div>
+        <p class="tcard__cap">محمود عصام · السفير</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__ph"><img src="assets/img/about.jpg" alt="طلاب بيذاكروا النحو" loading="lazy" width="900" height="1100"></div>
+        <p class="tcard__cap">حصص مسجلة تتفرج عليها براحتك</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__ph"><img src="assets/img/poster-safeer.jpg" alt="بوستر منصة السفير" loading="lazy" width="900" height="1100"></div>
+        <p class="tcard__cap">إعدادي · نحو وقراءة ونصوص</p>
+      </article>
+    </div>
+  </section>
+
   <!-- عن الأستاذ -->
-  <section class="section" id="about">
+  <section class="section" id="about" data-page="about">
     <div class="wrap about">
       <div class="about__media" data-reveal>
         <figure class="frame">
@@ -407,7 +426,7 @@ try{
   </section>
 
   <!-- المراحل -->
-  <section class="section section--tint" id="stages">
+  <section class="section section--tint" id="stages" data-page="stages">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٢</span> الصفوف</p>
@@ -457,7 +476,7 @@ try{
   </section>
 
   <!-- الكورسات -->
-  <section class="section" id="courses">
+  <section class="section" id="courses" data-page="courses">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٣</span> الكورسات</p>
@@ -514,7 +533,7 @@ try{
   </section>
 
   <!-- الجدول -->
-  <section class="section section--tint" id="schedule">
+  <section class="section section--tint" id="schedule" data-page="schedule">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٤</span> الجدول</p>
@@ -559,7 +578,7 @@ try{
   </section>
 
   <!-- المكتبة -->
-  <section class="section" id="library">
+  <section class="section" id="library" data-page="library">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٥</span> المكتبة</p>
@@ -608,7 +627,7 @@ try{
   </section>
 
   <!-- الحصص المسجلة -->
-  <section class="section section--tint" id="videos">
+  <section class="section section--tint" id="videos" data-page="videos">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٦</span> الحصص المسجلة</p>
@@ -698,7 +717,7 @@ try{
 
 
   <!-- بانر الكلمة -->
-  <section class="statement" aria-label="كلمة المنصة">
+  <section class="statement" aria-label="كلمة المنصة" data-page="home">
     <div class="statement__bg" aria-hidden="true"></div>
     <div class="wrap statement__inner">
       <p class="statement__line" data-reveal>النحو مش قواعد تحفظها وتنساها —</p>
@@ -708,7 +727,7 @@ try{
   </section>
 
   <!-- إزاي بتشتغل -->
-  <section class="section" id="how">
+  <section class="section" id="how" data-page="how">
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٨</span> إزاي المنصة بتشتغل</p>
@@ -736,7 +755,7 @@ try{
   </section>
 
   <!-- الأسئلة -->
-  <section class="section section--tint" id="faq">
+  <section class="section section--tint" id="faq" data-page="faq">
     <div class="wrap wrap--narrow">
       <header class="section__head">
         <p class="eyebrow eyebrow--num" data-reveal><span>٠٩</span> أسئلة متكررة</p>
@@ -777,7 +796,7 @@ try{
   </section>
 
   <!-- الحجز -->
-  <section class="section booking" id="booking">
+  <section class="section booking" id="booking" data-page="booking">
     <div class="wrap booking__grid">
       <div class="booking__copy">
         <p class="eyebrow eyebrow--num" data-reveal><span>١٠</span> الحجز</p>
@@ -996,6 +1015,6 @@ try{
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}.mobile-cta{display:none}</style></noscript>
 
 <script src="assets/codes.js?v=3"></script>
-<script src="assets/app.js?v=14"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>
