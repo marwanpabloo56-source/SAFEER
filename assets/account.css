@@ -204,7 +204,8 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 /* ---------- بوستر الأستاذ في الهيرو ---------- */
 .hero__photo{
   background-image:url('img/hero-poster.jpg');
-  background-position:30% center;
+  background-size:auto 100%;
+  background-position:left center;
   filter:none;
   opacity:.92;
 }
@@ -214,4 +215,12 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 @media (max-width:960px){
   .hero__photo{background-position:22% center;opacity:.55}
   .hero__veil{background:linear-gradient(180deg,rgba(10,3,34,.72) 0%,rgba(10,3,34,.35) 40%,var(--ink) 82%)}
+}
+
+/* ترتيب عناصر الهيرو مع صورة الأستاذ */
+.hero__badge{display:none}
+.seal{top:auto;bottom:-8px;inset-inline-end:auto;inset-inline-start:-4px}
+.hero__side{pointer-events:none}
+@media (max-width:960px){
+  .hero__photo{background-size:cover;background-position:center top}
 }
