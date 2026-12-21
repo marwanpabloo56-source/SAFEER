@@ -223,6 +223,6 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 .seal{display:none}
 .hero__side{pointer-events:none}
 @media (max-width:960px){
-  .hero__photo{background-size:cover;background-position:center top;opacity:.8}
+  .hero__photo{background-size:cover;background-position:14% center;opacity:.8}
   .hero__veil{background:linear-gradient(180deg,rgba(10,3,34,.5) 0%,rgba(10,3,34,.2) 38%,rgba(10,3,34,.86) 72%,var(--ink) 96%)}
 }
