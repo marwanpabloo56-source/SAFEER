@@ -490,3 +490,24 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 .gate-page .wrap{position:relative;z-index:1}
 .gate-page .gate__card{margin:0 auto;max-width:540px}
 .gate-page .gate__title{font-size:clamp(1.25rem,3.2vw,1.7rem)}
+
+
+/* ===== شخصية السفير: واحدة في كل قسم (مش صف كامل) ===== */
+.charline{
+  display:flex;align-items:center;gap:clamp(12px,2vw,20px);
+  margin:0 auto clamp(18px,2.6vw,28px);max-width:460px;
+}
+.charline img{
+  width:clamp(84px,12vw,124px);height:auto;flex:0 0 auto;
+  border:3px solid var(--ink);border-radius:16px;background:#1a1030;
+  box-shadow:6px 6px 0 var(--pink);transform:rotate(-2.5deg);
+}
+.charline figcaption{
+  font-weight:800;font-size:clamp(.82rem,1.5vw,.95rem);line-height:1.6;
+  color:var(--cream);margin:0;
+}
+@media (max-width:560px){
+  .charline{max-width:none;gap:12px}
+  .charline img{width:82px;box-shadow:4px 4px 0 var(--pink)}
+  .charline figcaption{font-size:.8rem}
+}
