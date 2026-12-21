@@ -186,3 +186,17 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 /* الفيديو المفتوح: شيل أيقونة القفل */
 .video.is-open .video__lock{display:none}
 .video.is-open .video__tag{background:var(--lime)}
+
+/* ---------- شيل أي نص لونه موف/بنفسجي ---------- */
+.hero__polaroid b{color:var(--cream)}
+.marquee__track i{color:var(--lime)}
+.sched__note{color:#241640}
+.sched__foot{color:rgba(255,255,255,.78)}
+.doc p{color:#241640}
+.modal__lede{color:#241640}
+.paper h4{color:var(--ink)}
+.form__note,.form-done__note{color:#3A2E55 !important}
+.account__card .hint,.dash__foot,.dash__list li span{color:#241640}
+.gate__brand>span:last-child,.gate__sub,.gate__foot{color:#241640}
+.account__msg--info{background:#E6ECFF;color:#0A0322}
+.link-arrow:hover{color:var(--pink)}
