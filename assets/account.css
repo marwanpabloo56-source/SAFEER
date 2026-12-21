@@ -200,3 +200,18 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 .gate__brand>span:last-child,.gate__sub,.gate__foot{color:#241640}
 .account__msg--info{background:#E6ECFF;color:#0A0322}
 .link-arrow:hover{color:var(--pink)}
+
+/* ---------- بوستر الأستاذ في الهيرو ---------- */
+.hero__photo{
+  background-image:url('img/hero-poster.jpg');
+  background-position:30% center;
+  filter:none;
+  opacity:.92;
+}
+.hero__veil{background:linear-gradient(90deg,rgba(10,3,34,.55) 0%,rgba(10,3,34,.15) 35%,rgba(10,3,34,.9) 62%,var(--ink) 88%)}
+.hero__polaroid{display:none}
+.hero__side{min-height:340px}
+@media (max-width:960px){
+  .hero__photo{background-position:22% center;opacity:.55}
+  .hero__veil{background:linear-gradient(180deg,rgba(10,3,34,.72) 0%,rgba(10,3,34,.35) 40%,var(--ink) 82%)}
+}
