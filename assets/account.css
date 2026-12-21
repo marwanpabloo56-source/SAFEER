@@ -409,3 +409,26 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
   .tcard__ph{aspect-ratio:1/1;box-shadow:4px 4px 0 var(--pink)}
   .tcard__cap{font-size:.78rem}
 }
+
+/* ===== إصلاحات العرض: قائمة الموبايل + الهيدر + كارت البوستر ===== */
+@media (max-width:860px){
+  #nav.is-open{
+    display:flex !important;flex-direction:column;align-items:stretch;justify-content:center;
+    gap:6px;position:fixed;inset:0;z-index:200;opacity:1;
+    background:linear-gradient(170deg,#1A0640 0%,#12032E 100%);
+    padding:82px 22px;overflow-y:auto;
+  }
+  #nav.is-open a{
+    font-family:var(--font-disp);font-weight:800;font-size:1.3rem;color:#FFF6E9;
+    padding:13px 16px;border-bottom:2px solid rgba(255,255,255,.12);border-radius:0;
+  }
+  #nav.is-open a:hover{background:transparent;color:var(--lime)}
+}
+@media (max-width:1400px) and (min-width:861px){
+  .header__inner{gap:12px}
+  .nav{gap:2px}
+  .nav a{font-size:.84rem;padding:8px 10px}
+  .header__cta{padding:9px 14px;font-size:.82rem}
+  .acct-chip{font-size:.78rem;padding:7px 12px}
+}
+.tcard--poster .tcard__ph img{object-fit:contain;background:#240A45;padding:6px}
