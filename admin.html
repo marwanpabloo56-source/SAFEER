@@ -21,7 +21,7 @@ a.back{color:var(--lime);font-weight:700;font-size:.85rem;text-decoration:none;b
 label{display:block;font-family:var(--disp);font-weight:800;font-size:.82rem;margin-bottom:6px}
 input,select{width:100%;padding:12px 14px;border-radius:14px;border:2.5px solid #2A1458;background:#0F0626;color:var(--cream);font-family:var(--body);font-weight:700;font-size:.95rem}
 input:focus,select:focus{outline:none;border-color:var(--lime)}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;border:3px solid var(--ink);background:var(--lime);color:var(--ink);font-family:var(--disp);font-weight:900;font-size:.92rem;cursor:pointer;box-shadow:5px 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
 .btn--ghost{background:transparent;color:var(--cream);border-color:#3B2A6B;box-shadow:none}
@@ -70,7 +70,7 @@ td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
 
     <section class="card">
       <h2>طلّع أكواد جديدة</h2>
-      <p class="sub">اختار الصف وعدد الأكواد — كل كود بيطلع صالح للصف ده بس.</p>
+      <p class="sub">اختار الصف وعدد الأكواد وطول الكود — كل كود بيطلع صالح للصف ده بس. الكود أرقام بس: أول رقم بيدل على الصف (١ = أولى، ٢ = تانية، ٣ = تالتة) وآخر رقم رقم تحقق.</p>
       <div class="row">
         <div>
           <label for="grade">الصف</label>
@@ -83,6 +83,14 @@ td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
         <div>
           <label for="count">عدد الأكواد</label>
           <input id="count" type="number" min="1" max="200" value="10">
+        </div>
+        <div>
+          <label for="len">طول الكود</label>
+          <select id="len">
+            <option value="10">١٠ أرقام</option>
+            <option value="12">١٢ رقم</option>
+            <option value="15">١٥ رقم</option>
+          </select>
         </div>
         <div style="display:flex;align-items:flex-end">
           <button class="btn" id="genBtn" type="button" style="width:100%">طلّع الأكواد</button>
@@ -111,7 +119,7 @@ td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
       <h2>اتأكد من كود</h2>
       <p class="sub">لو طالب قالك الكود مش شغال، حطه هنا واعرف هو لصف إيه أو إذا كان غلط.</p>
       <label for="chk">الكود</label>
-      <input id="chk" type="text" placeholder="SF-2-8K3P-Q7M" style="direction:ltr;text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace">
+      <input id="chk" type="tel" inputmode="numeric" maxlength="15" placeholder="4829137465" style="direction:ltr;text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace">
       <div class="actions"><button class="btn btn--sm" id="chkBtn" type="button">تحقق</button></div>
       <div class="msg" id="chkMsg"></div>
     </section>
@@ -122,7 +130,7 @@ td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
         <b>مهم تعرفه قبل ما تبيع أكواد:</b>
         <ul>
           <li>الموقع على GitHub Pages، يعني مفيش سيرفر بيحفظ حاجة. التحقق من الكود بيحصل على جهاز الطالب.</li>
-          <li>الأكواد متعمّاة (مشفّرة بشكل بسيط) وكل كود مربوط بصفه، ومحدش يقدر يخمّن كود صحيح بسهولة.</li>
+          <li>الأكواد أرقام من ١٠ لـ١٥ رقم، أول رقم بيحدد الصف وآخر رقم رقم تحقق بيمنع الأخطاء المطبعية.</li>
           <li>بس أي حد فاهم في البرمجة وفتح كود الصفحة يقدر يعرف طريقة التوليد. يعني ده <b>مش حماية كاملة</b> — ده يمنع الطالب العادي إنه يفتح حصص مش حقه، مش يمنع مبرمج.</li>
           <li>الموقع مش بيعرف الكود اتستخدم كام مرة، ولا بيمنع مشاركته بين طالبين.</li>
           <li>حماية حقيقية (كود لطالب واحد، منع المشاركة، فيديو مستحيل تحميله) محتاجة سيرفر وقاعدة بيانات — وده ليه تكلفة شهرية.</li>
@@ -165,11 +173,12 @@ td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
     if (!n || n < 1) { msg($('#genMsg'), 'اكتب عدد صحيح من ١ لـ٢٠٠.', 'err'); return; }
     if (n > 200) n = 200;
     var seen = {}, out = [];
+    var len = parseInt($('#len').value, 10) || 10;
     while (out.length < n) {
-      var serial = C.randomSerial();
-      if (seen[serial]) continue;
-      seen[serial] = 1;
-      out.push(C.make(g, serial));
+      var code = C.make(g, len);
+      if (seen[code]) continue;
+      seen[code] = 1;
+      out.push(code);
     }
     list = out;
     var rows = out.map(function(code){
