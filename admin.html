@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الأكواد — منصة السفير</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0322;--ink2:#160735;--purple:#6C1BFF;--pink:#FF2E93;--lime:#C6FF2E;--cream:#FFF7E9;--dim:#B6A8D8;--disp:'Alexandria','Cairo',sans-serif;--body:'Cairo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);line-height:1.75;font-size:16px}
+.wrap{width:min(100% - 32px,1040px);margin-inline:auto;padding:28px 0 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(1.4rem,3vw,2rem);margin:0}
+h1 span{color:var(--lime)}
+a.back{color:var(--lime);font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:2px solid var(--lime)}
+.card{background:var(--ink2);border:3px solid #2A1458;border-radius:26px;padding:clamp(18px,3vw,28px);margin-bottom:20px}
+.card h2{font-family:var(--disp);font-size:1.15rem;margin:0 0 6px}
+.card p.sub{color:var(--dim);font-size:.86rem;margin:0 0 18px}
+label{display:block;font-family:var(--disp);font-weight:800;font-size:.82rem;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border-radius:14px;border:2.5px solid #2A1458;background:#0F0626;color:var(--cream);font-family:var(--body);font-weight:700;font-size:.95rem}
+input:focus,select:focus{outline:none;border-color:var(--lime)}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;border:3px solid var(--ink);background:var(--lime);color:var(--ink);font-family:var(--disp);font-weight:900;font-size:.92rem;cursor:pointer;box-shadow:5px 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
+.btn--ghost{background:transparent;color:var(--cream);border-color:#3B2A6B;box-shadow:none}
+.btn--ghost:hover{box-shadow:none;border-color:var(--lime)}
+.btn--sm{padding:8px 14px;font-size:.78rem;box-shadow:3px 3px 0 var(--pink)}
+.msg{margin-top:12px;padding:12px 14px;border-radius:14px;font-weight:700;font-size:.86rem;display:none}
+.msg.on{display:block}
+.msg.err{background:#3A0020;color:#FFB3C8;border:2px solid #FF2E93}
+.msg.ok{background:#1E3300;color:#D9FF8A;border:2px solid var(--lime)}
+.gate{max-width:420px;margin:8vh auto 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid #2A1458}
+th{font-family:var(--disp);font-size:.78rem;color:var(--dim)}
+td.code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;direction:ltr;font-weight:700;color:var(--lime);white-space:nowrap}
+td.grade{font-weight:700;color:#D9CEF4;font-size:.82rem}
+.warn{border:2.5px dashed #FF2E93;border-radius:18px;padding:16px;background:rgba(255,46,147,.07);font-size:.84rem;line-height:1.8;color:#F2D9E8}
+.warn b{color:#FF9CC4}
+.warn ul{margin:8px 0 0;padding-inline-start:18px}
+.hint{font-size:.78rem;color:var(--dim);margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.count{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:800;margin-inline-start:6px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.card{border-color:#ccc}header.top .back,.actions,.gate{display:none}td.code{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>لوحة أكواد <span>السفير</span></h1>
+    <a class="back" href="index.html">رجوع للمنصة ←</a>
+  </header>
+
+  <!-- بوابة كلمة السر -->
+  <section class="card gate" id="gate">
+    <h2>كلمة السر</h2>
+    <p class="sub">الصفحة دي للأستاذ بس — بطلع منها أكواد الاشتراك.</p>
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="actions"><button class="btn" id="pwBtn" type="button">دخول</button></div>
+    <div class="msg err" id="pwMsg"></div>
+  </section>
+
+  <!-- المولّد -->
+  <div id="app" hidden>
+
+    <section class="card">
+      <h2>طلّع أكواد جديدة</h2>
+      <p class="sub">اختار الصف وعدد الأكواد — كل كود بيطلع صالح للصف ده بس.</p>
+      <div class="row">
+        <div>
+          <label for="grade">الصف</label>
+          <select id="grade">
+            <option value="1">أولى إعدادي</option>
+            <option value="2">تانية إعدادي</option>
+            <option value="3">تالتة إعدادي</option>
+          </select>
+        </div>
+        <div>
+          <label for="count">عدد الأكواد</label>
+          <input id="count" type="number" min="1" max="200" value="10">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn" id="genBtn" type="button" style="width:100%">طلّع الأكواد</button>
+        </div>
+      </div>
+      <div class="msg err" id="genMsg"></div>
+    </section>
+
+    <section class="card" id="outCard" hidden>
+      <h2>الأكواد <span class="count" id="outCount">0</span></h2>
+      <p class="sub" id="outGrade">—</p>
+      <table>
+        <thead><tr><th>الكود</th><th>الصف</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="actions">
+        <button class="btn btn--sm" id="copyAll" type="button">نسخ الكل</button>
+        <button class="btn btn--sm btn--ghost" id="dlTxt" type="button">تحميل TXT</button>
+        <button class="btn btn--sm btn--ghost" id="dlCsv" type="button">تحميل CSV</button>
+        <button class="btn btn--sm btn--ghost" id="printBtn" type="button">طباعة</button>
+      </div>
+      <p class="hint">كل كود يتبعت لطالب واحد. الكود بيشتغل مع صف واحد بس.</p>
+    </section>
+
+    <section class="card">
+      <h2>اتأكد من كود</h2>
+      <p class="sub">لو طالب قالك الكود مش شغال، حطه هنا واعرف هو لصف إيه أو إذا كان غلط.</p>
+      <label for="chk">الكود</label>
+      <input id="chk" type="text" placeholder="SF-2-8K3P-Q7M" style="direction:ltr;text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace">
+      <div class="actions"><button class="btn btn--sm" id="chkBtn" type="button">تحقق</button></div>
+      <div class="msg" id="chkMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>إزاي الأكواد بتشتغل — وحدودها</h2>
+      <div class="warn">
+        <b>مهم تعرفه قبل ما تبيع أكواد:</b>
+        <ul>
+          <li>الموقع على GitHub Pages، يعني مفيش سيرفر بيحفظ حاجة. التحقق من الكود بيحصل على جهاز الطالب.</li>
+          <li>الأكواد متعمّاة (مشفّرة بشكل بسيط) وكل كود مربوط بصفه، ومحدش يقدر يخمّن كود صحيح بسهولة.</li>
+          <li>بس أي حد فاهم في البرمجة وفتح كود الصفحة يقدر يعرف طريقة التوليد. يعني ده <b>مش حماية كاملة</b> — ده يمنع الطالب العادي إنه يفتح حصص مش حقه، مش يمنع مبرمج.</li>
+          <li>الموقع مش بيعرف الكود اتستخدم كام مرة، ولا بيمنع مشاركته بين طالبين.</li>
+          <li>حماية حقيقية (كود لطالب واحد، منع المشاركة، فيديو مستحيل تحميله) محتاجة سيرفر وقاعدة بيانات — وده ليه تكلفة شهرية.</li>
+        </ul>
+      </div>
+      <p class="hint">كلمة السر دي موجودة جوه الصفحة بشكل متعمّى — غيّرها لو حسيت إن حد عرفها (الطريقة في ملف README).</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="assets/codes.js?v=1"></script>
+<script>
+(function(){
+  var PASS_HASH = 835938210; /* h32('admin|' + كلمة السر) */
+  var GRADES = { '1':'أولى إعدادي', '2':'تانية إعدادي', '3':'تالتة إعدادي' };
+  var C = window.SAFEER_CODES;
+  var $ = function(s){ return document.querySelector(s); };
+  var list = [];
+
+  function msg(el, text, kind){
+    el.className = 'msg on ' + (kind || 'err');
+    el.textContent = text;
+  }
+
+  $('#pwBtn').addEventListener('click', function(){
+    var v = $('#pw').value;
+    if (C.hash('admin|' + v) === PASS_HASH) {
+      $('#gate').hidden = true;
+      $('#app').hidden = false;
+    } else {
+      msg($('#pwMsg'), 'كلمة السر غلط.', 'err');
+    }
+  });
+  $('#pw').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('#pwBtn').click(); });
+
+  $('#genBtn').addEventListener('click', function(){
+    var g = $('#grade').value;
+    var n = parseInt($('#count').value, 10);
+    if (!n || n < 1) { msg($('#genMsg'), 'اكتب عدد صحيح من ١ لـ٢٠٠.', 'err'); return; }
+    if (n > 200) n = 200;
+    var seen = {}, out = [];
+    while (out.length < n) {
+      var serial = C.randomSerial();
+      if (seen[serial]) continue;
+      seen[serial] = 1;
+      out.push(C.make(g, serial));
+    }
+    list = out;
+    var rows = out.map(function(code){
+      return '<tr><td class="code">' + code + '</td><td class="grade">' + GRADES[g] +
+             '</td><td><button class="btn btn--sm btn--ghost" data-copy="' + code + '" type="button">نسخ</button></td></tr>';
+    }).join('');
+    $('#rows').innerHTML = rows;
+    $('#outCount').textContent = out.length;
+    $('#outGrade').textContent = GRADES[g] + ' — اتبعت كل كود لطالب واحد.';
+    $('#outCard').hidden = false;
+    $('#outCard').scrollIntoView({behavior:'smooth', block:'start'});
+    msg($('#genMsg'), 'تمام — طلّعت ' + out.length + ' كود لـ' + GRADES[g] + '.', 'ok');
+  });
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var t = b.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(t);
+    b.textContent = 'اتنسخ ✓';
+    setTimeout(function(){ b.textContent = 'نسخ'; }, 1400);
+  });
+
+  $('#copyAll').addEventListener('click', function(){
+    var txt = list.join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    this.textContent = 'اتنسخ ✓';
+    var b = this; setTimeout(function(){ b.textContent = 'نسخ الكل'; }, 1400);
+  });
+
+  function download(name, text, type){
+    var blob = new Blob([text], {type: type});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  $('#dlTxt').addEventListener('click', function(){
+    download('safeer-codes.txt', list.join('\n'), 'text/plain;charset=utf-8');
+  });
+  $('#dlCsv').addEventListener('click', function(){
+    var g = $('#grade').value;
+    var csv = 'code,grade\n' + list.map(function(c){ return c + ',' + GRADES[g]; }).join('\n');
+    download('safeer-codes.csv', '\ufeff' + csv, 'text/csv;charset=utf-8');
+  });
+  $('#printBtn').addEventListener('click', function(){ window.print(); });
+
+  $('#chkBtn').addEventListener('click', function(){
+    var v = $('#chk').value;
+    var g = C.check(v);
+    var out = $('#chkMsg');
+    if (!g) { msg(out, 'الكود غلط — مش صالح.', 'err'); return; }
+    msg(out, 'الكود صحيح ✅ وبيفتح: ' + GRADES[g.charAt(1)], 'ok');
+  });
+})();
+</script>
+</body>
+</html>
