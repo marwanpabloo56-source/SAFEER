@@ -295,6 +295,8 @@
     var logged = !!student;
     if (loginForm) loginForm.hidden = logged;
     if (dash) dash.classList.toggle('is-on', logged);
+    var hdrOut = $('#hdrLogout');
+    if (hdrOut) hdrOut.classList.toggle('is-on', logged);
     if (acctChip) {
       acctChip.classList.toggle('is-on', logged);
       acctChip.innerHTML = logged
@@ -433,6 +435,18 @@
 
     $$('input', loginForm).forEach(function (el) {
       el.addEventListener('input', function () { setErr(el.id, ''); });
+    });
+  }
+
+  var hdrLogout = $('#hdrLogout');
+  if (hdrLogout) {
+    hdrLogout.addEventListener('click', function () {
+      if (!window.confirm('خروج؟ الكود اللي دخلت بيه مش هينفع تاني على الجهاز ده.')) return;
+      dropStudent();
+      document.documentElement.classList.remove('has-session');
+      renderStudent();
+      clearMsg();
+      msg('خرجت من حسابك. الكود بتاعك خلص — لو محتاج تدخل تاني اطلب كود جديد من الأستاذ.', 'info');
     });
   }
 
