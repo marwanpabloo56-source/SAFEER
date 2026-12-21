@@ -357,6 +357,6 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 
 @media (max-width:640px){
-  .hdr-logout{display:none !important}
-  .acct-chip{font-size:.72rem;padding:5px 11px}
+  .acct-chip{font-size:.7rem;padding:5px 9px;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}
+  .hdr-logout{padding:6px 10px !important;font-size:.7rem !important}
 }
