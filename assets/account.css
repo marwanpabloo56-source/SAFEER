@@ -492,6 +492,6 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 }
 @media (max-width:560px){
   .charline{max-width:none;gap:12px}
-  .charline img{width:110px;box-shadow:4px 4px 0 var(--pink)}
-  .charline figcaption{font-size:.8rem}
+  .charline img{width:132px;box-shadow:5px 5px 0 var(--pink)}
+  .charline figcaption{font-size:.84rem}
 }
