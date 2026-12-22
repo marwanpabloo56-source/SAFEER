@@ -203,7 +203,7 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 
 /* ---------- بوستر الأستاذ في الهيرو ---------- */
 .hero__photo{
-  background-image:url('img/char2-hero-wide.jpg');
+  background-image:url('img/hero-poster.jpg');
   inset:0;
   background-size:auto 100%;
   background-position:left top;
