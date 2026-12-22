@@ -495,3 +495,10 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
   .charline img{width:132px;box-shadow:5px 5px 0 var(--pink)}
   .charline figcaption{font-size:.84rem}
 }
+
+
+/* ===== كارت الأستاذ في قسم «عن الأستاذ» ===== */
+.about__media img{object-fit:contain;background:#12032a}
+@media (max-width:700px){
+  .about__float{display:none}
+}
