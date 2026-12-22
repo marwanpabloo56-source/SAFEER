@@ -203,7 +203,7 @@ body.is-gated .mobile-cta,body.is-gated .to-top,body.is-gated .demo-bar{display:
 
 /* ---------- بوستر الأستاذ في الهيرو ---------- */
 .hero__photo{
-  background-image:url('img/hero-poster.jpg');
+  background-image:url('img/char2-hero-wide.jpg');
   inset:0;
   background-size:auto 100%;
   background-position:left top;
@@ -498,7 +498,7 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
   margin:0 auto clamp(18px,2.6vw,28px);max-width:460px;
 }
 .charline img{
-  width:clamp(84px,12vw,124px);height:auto;flex:0 0 auto;
+  width:clamp(120px,17vw,178px);height:auto;flex:0 0 auto;
   border:3px solid var(--ink);border-radius:16px;background:#1a1030;
   box-shadow:6px 6px 0 var(--pink);transform:rotate(-2.5deg);
 }
@@ -508,6 +508,6 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 }
 @media (max-width:560px){
   .charline{max-width:none;gap:12px}
-  .charline img{width:82px;box-shadow:4px 4px 0 var(--pink)}
+  .charline img{width:110px;box-shadow:4px 4px 0 var(--pink)}
   .charline figcaption{font-size:.8rem}
 }
