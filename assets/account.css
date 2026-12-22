@@ -462,22 +462,6 @@ main.page-in{animation:pageFlyIn .62s cubic-bezier(.16,.84,.24,1) both;transform
 /* ===== بطاقة الأستاذ في الهيرو (صورة بورتريه) ===== */
 .hero__polaroid img{aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
 
-/* ===== شخصية على بوسترات الحصص المقفولة ===== */
-.video__poster{position:relative}
-.video.is-locked .video__poster::after{
-  content:"";position:absolute;bottom:-16px;inset-inline-end:14px;
-  width:78px;aspect-ratio:4/5;
-  background:url("img/char-boss.jpg") center/contain no-repeat;
-  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));
-  transform:rotate(-4deg);pointer-events:none;
-}
-.video.is-locked:nth-of-type(2n) .video__poster::after{background-image:url("img/char-hero.jpg")}
-.video.is-locked:nth-of-type(3n) .video__poster::after{background-image:url("img/char-ambassador.jpg")}
-@media (max-width:560px){
-  .video.is-locked .video__poster::after{width:56px;bottom:-14px;inset-inline-start:8px}
-}
-
-
 /* ===== صفحة الحساب: الدخول مش بوابة على المنصة ===== */
 .gate-page{
   position:relative;
